@@ -1,0 +1,17 @@
+/* Phone first. System fonts keep pages light on slow connections. */
+:root { --ink:#1f2a24; --forest:#1e5b43; --raffia:#e9c46a; --bark:#7a4e2d; --paper:#f7f8f4; }
+* { box-sizing: border-box; }
+body { margin:0; min-height:100vh; display:flex; flex-direction:column; background:var(--paper); color:var(--ink); font:1rem/1.6 system-ui, sans-serif; }
+h1, h2, .brand { font-family: Georgia, serif; line-height:1.2; }
+h1 { font-size:2rem; color:var(--forest); }
+a { color:var(--forest); }
+a:focus-visible, button:focus-visible, input:focus-visible { outline:3px solid var(--bark); outline-offset:2px; }
+.top { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.5rem; padding:1rem; background:var(--forest); }
+.top a { color:#fff; text-decoration:none; }
+.brand { font-size:1.25rem; }
+.weave { height:10px; background:repeating-linear-gradient(90deg, var(--raffia) 0 14px, var(--bark) 14px 28px, var(--ink) 28px 34px); }
+main { flex:1; width:100%; max-width:60rem; margin:0 auto; padding:1.5rem 1rem; }
+.note { border-left:4px solid var(--raffia); padding-left:.75rem; }
+footer { padding:1rem; text-align:center; font-size:.9rem; color:var(--bark); }
+img { max-width:100%; }
+@media (min-width:40rem) { h1 { font-size:2.75rem; } .top { padding:1rem 2rem; } }
