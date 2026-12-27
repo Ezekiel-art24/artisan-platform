@@ -12,6 +12,11 @@ final class HomeController
         View::render('home', ['title' => 'Home']);
     }
 
+    public function privacy(): void
+    {
+        View::render('privacy', ['title' => 'Privacy notice']);
+    }
+
     public function health(): void
     {
         header('Content-Type: application/json');

@@ -7,21 +7,21 @@ final class Router
 {
     private array $routes = [];
 
-    public function get(string $path, array $handler): void
+    public function get(string $path, array $handler, array $roles = []): void
     {
-        $this->add('GET', $path, $handler);
+        $this->add('GET', $path, $handler, $roles);
     }
 
-    public function post(string $path, array $handler): void
+    public function post(string $path, array $handler, array $roles = []): void
     {
-        $this->add('POST', $path, $handler);
+        $this->add('POST', $path, $handler, $roles);
     }
 
     // Paths may contain numeric parameters, for example /products/{id}
-    private function add(string $method, string $path, array $handler): void
+    private function add(string $method, string $path, array $handler, array $roles): void
     {
         $pattern = '#^' . preg_replace('#\{(\w+)\}#', '(\d+)', $path) . '$#';
-        $this->routes[] = [$method, $pattern, $handler];
+        $this->routes[] = [$method, $pattern, $handler, $roles];
     }
 
     public function dispatch(string $method, string $uri): void
@@ -36,8 +36,21 @@ final class Router
             return;
         }
 
-        foreach ($this->routes as [$routeMethod, $pattern, $handler]) {
+        foreach ($this->routes as [$routeMethod, $pattern, $handler, $roles]) {
             if ($routeMethod === $method && preg_match($pattern, $path, $matches)) {
+                // Protected pages: log in first, and have the right role
+                if ($roles !== []) {
+                    $user = Auth::user();
+                    if ($user === null) {
+                        header('Location: /login');
+                        return;
+                    }
+                    if (!in_array($user['role'], $roles, true)) {
+                        http_response_code(403);
+                        View::render('error', ['title' => 'Access refused', 'message' => 'Your account cannot open this page.']);
+                        return;
+                    }
+                }
                 [$class, $action] = $handler;
                 (new $class())->$action(...array_map('intval', array_slice($matches, 1)));
                 return;
